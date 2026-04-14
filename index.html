@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexusBook — Contact Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Syne:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Animated Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Scan Line Overlay -->
+  <div class="scanlines"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-block">
+        <div class="logo-icon">
+          <span class="pulse-ring"></span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="4" fill="#00f5c4"/>
+            <circle cx="4"  cy="8"  r="2.5" fill="#7b61ff"/>
+            <circle cx="24" cy="8"  r="2.5" fill="#7b61ff"/>
+            <circle cx="4"  cy="20" r="2.5" fill="#7b61ff"/>
+            <circle cx="24" cy="20" r="2.5" fill="#7b61ff"/>
+            <line x1="14" y1="14" x2="4"  y2="8"  stroke="#7b61ff" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="14" y1="14" x2="24" y2="8"  stroke="#7b61ff" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="14" y1="14" x2="4"  y2="20" stroke="#7b61ff" stroke-width="1" stroke-dasharray="2 2"/>
+            <line x1="14" y1="14" x2="24" y2="20" stroke="#7b61ff" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">NEXUSBOOK</h1>
+          <p class="logo-sub">Contact Intelligence System v2.4</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-chip"><span id="total-count">0</span> NODES</div>
+        <div class="status-dot"><span class="dot live"></span> LIVE</div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+
+      <!-- Left Panel: Add / Edit Form -->
+      <aside class="panel panel-form">
+        <div class="panel-label">⬡ CONTACT UPLINK</div>
+
+        <div class="form-group">
+          <label class="field-label">IDENTITY</label>
+          <div class="input-wrap">
+            <span class="input-icon">◈</span>
+            <input type="text" id="inp-name" placeholder="Full Name" autocomplete="off"/>
+          </div>
+          <span class="field-error" id="err-name"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">SIGNAL LINE</label>
+          <div class="input-wrap">
+            <span class="input-icon">◉</span>
+            <input type="tel" id="inp-phone" placeholder="+91 00000 00000" autocomplete="off"/>
+          </div>
+          <span class="field-error" id="err-phone"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">DATA CHANNEL</label>
+          <div class="input-wrap">
+            <span class="input-icon">◎</span>
+            <input type="email" id="inp-email" placeholder="email@domain.com" autocomplete="off"/>
+          </div>
+          <span class="field-error" id="err-email"></span>
+        </div>
+
+        <input type="hidden" id="edit-id"/>
+
+        <button class="btn-primary" id="btn-submit">
+          <span class="btn-glow"></span>
+          <span id="btn-label">⚡ ESTABLISH LINK</span>
+        </button>
+
+        <button class="btn-ghost" id="btn-cancel" style="display:none;">
+          ✕ CANCEL EDIT
+        </button>
+
+        <!-- API Status Feed -->
+        <div class="api-feed" id="api-feed">
+          <div class="feed-line">» System initialised</div>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Contact Grid -->
+      <section class="panel panel-contacts">
+        <div class="panel-top">
+          <div class="panel-label">⬡ NETWORK NODES</div>
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="search-input" placeholder="Search nodes..." />
+            <span class="search-clear" id="search-clear" style="display:none;">✕</span>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loader-state" id="loader">
+          <div class="loader-ring"></div>
+          <p>Fetching network nodes…</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="error-state" style="display:none;">
+          <div class="error-icon">⚠</div>
+          <p id="error-msg">Connection failed</p>
+          <button class="btn-ghost small" id="btn-retry">RETRY</button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display:none;">
+          <div class="empty-icon">◌</div>
+          <p>No nodes found in network</p>
+        </div>
+
+        <!-- Contact Cards -->
+        <div class="contacts-grid" id="contacts-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-icon">⚠</div>
+      <h3>TERMINATE NODE?</h3>
+      <p>This contact will be permanently removed from the network.</p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="modal-confirm">TERMINATE</button>
+        <button class="btn-ghost" id="modal-cancel">ABORT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
